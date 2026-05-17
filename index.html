@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            background-color: white;
+            box-shadow: 0 0px 15px rgb(211, 211, 211);
+            width: 400px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            padding: 5px;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-left: 550px;
+            margin-top: 100px
+        }
+        h6{
+            font-size: 14px;
+        }
+        #card{
+            color: white;
+            font-size: 15px;
+            display: flex;
+            padding: 10px;
+        }
+        img{
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+        #knopka{
+            border-radius: 50px;
+            background-color: green;
+            padding: 10px;
+            transition: 0.3s;
+        }
+        #knopka:hover{
+            transform: scale(0.98);
+            box-shadow: 0 0px 15px rgb(0, 179, 0);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h6>Dog</h6>
+
+        <div id="card"></div>
+        <div id="knopka">
+            <img src="dice.png" style="width: 25px;">
+        </div>
+    </div>
+
+    <script>
+      const btn = document.getElementById("knopka");
+      const card = document.getElementById("card");
+
+      const url = "https://api.thedogapi.com/v1/images/search";
+      async function sovet() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data);
+
+        card.innerHTML = `
+        <div class="p-4 animate-in fade-in slide-in-from-top-2 duration-500">
+          <img src="${data[0].url}" alt="" />
+          
+        </div>
+      `;
+      }
+      btn.addEventListener("click", sovet);
+      sovet();
+    </script>
+
+
+</body>
+</html>
